@@ -1,10 +1,11 @@
 {
-    "version": "2026.1203.43431",
+    "version": "2026.1209.174130",
     "description": "Fluxer Canary",
     "homepage": "https://github.com/fluxerapp/fluxer",
     "license": "AGPLv3",
-    "hash": "d0ce6f5262c12bc38252219538888507cc212ee57c30ca1e7abb7b771242e095",
-    "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-canary%402026.1203.43431/Fluxer-Canary-2026.1203.43431-portable-win-x64.zip",
+    "hash": "3b37c1bab7f6d9cd041d6bf9fd4bc9cca4328297a00612de67d0cf0ec70780e0",
+    "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-canary%402026.1209.174130/Fluxer-Canary-2026.1209.174130-portable-win-x64.zip",
+    "depends": "jq",
     "shortcuts": [
         [
             "Fluxer Canary.exe",
@@ -13,8 +14,12 @@
     ],
     "pre_uninstall": "if (Get-Process -name 'Fluxer Canary' -ea 0) {stop-process -name 'Fluxer Canary' -force -ea 0; wait-process -name 'Fluxer Canary' -ea 0; start-sleep 0.5}",
     "checkver": {
-        "url": "https://github.com/fluxerapp/fluxer/releases?q=fluxer-desktop-canary",
-        "regex": "fluxer-desktop-canary ([\\d.]+)"
+        "script": [
+            "$src = 'https://api.github.com/repos/fluxerapp/fluxer/releases'",
+            "$html = curl -s $src",
+            "$html | jq -r '.[] | .assets[] | select(.name | test(\"portable-win-x64\")) | .name'"
+        ],
+        "regex": "Fluxer-Canary-([\\d.]+)-portable-win-x64.zip"
     },
     "autoupdate": {
         "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-canary%40$version/Fluxer-Canary-$version-portable-win-x64.zip"
