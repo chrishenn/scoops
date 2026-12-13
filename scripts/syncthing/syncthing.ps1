@@ -1,10 +1,11 @@
 param (
     [switch] $pre_install,
     [switch] $install,
+    [switch] $pre_uninstall,
     [switch] $uninstall
 )
 
-function pre-install {
+function pre_install {
     if (!(Test-Path "$persist_dir\config") -and (Test-Path "$env:LOCALAPPDATA\Syncthing")) {
         ensure "$dir\config" | Out-Null
         Copy-Item "$env:LOCALAPPDATA\Syncthing\*" "$dir\config" -Exclude 'LOCK' -Recurse -Force
@@ -22,7 +23,16 @@ function install {
     rprop $key 'StartupDelayInMSec' 'DWORD' 1
 }
 
+function pre_uninstall {
+    if ($p = get-process syncthing -ea 0) {
+        stop-process $p -force -ea 0
+        wait-process -inputobject $p -ea 0
+        start-sleep 0.5
+    }
+}
+
 function uninstall {
+
     $exe = get-childitem $dir -filter "syncthing.exe"
     if (get-process -name $exe.basename -ea 0) {
         stop-process -name $exe.basename -ea 0
@@ -39,7 +49,10 @@ function main {
     } elseif ($install) {
         import-module chplib -force
         install
-    } elseif ($uninstall) {
+    } elseif ($pre_uninstall) {
+        pre_uninstall
+    }
+    elseif ($uninstall) {
         uninstall
     }
 }
