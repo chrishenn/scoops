@@ -15,7 +15,7 @@ function pre_install {
 function install {
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
     $exe = get-childitem $dir -filter "syncthing.exe"
-    rprop $key $exe.basename 'String' $exe.fullname
+    rprop $key $exe.basename 'String' ($exe.fullname + ' --no-console --no-browser')
 
     # all startup registry entries - don't wait to launch on boot
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'
