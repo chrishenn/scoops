@@ -1,7 +1,15 @@
 param (
+    [switch] $pre_install,
     [switch] $install,
     [switch] $uninstall
 )
+
+function pre-install {
+    if (!(Test-Path "$persist_dir\config") -and (Test-Path "$env:LOCALAPPDATA\Syncthing")) {
+        ensure "$dir\config" | Out-Null
+        Copy-Item "$env:LOCALAPPDATA\Syncthing\*" "$dir\config" -Exclude 'LOCK' -Recurse -Force
+    }
+}
 
 function install {
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
@@ -26,12 +34,14 @@ function uninstall {
 }
 
 function main {
-    import-module chplib -force
-
-    if ($install) {
+    if ($pre_install) {
+        pre_install
+    } elseif ($install) {
+        import-module chplib -force
         install
     } elseif ($uninstall) {
         uninstall
     }
 }
+
 main
