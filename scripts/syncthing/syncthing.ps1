@@ -21,6 +21,10 @@ function install {
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'
     rprop $key 'WaitForIdleState' 'DWORD' 0
     rprop $key 'StartupDelayInMSec' 'DWORD' 1
+
+    # start syncthing in background
+    $arg = @{CommandLine = ($exe.fullname + ' --no-console --no-browser')}
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments $arg | out-null
 }
 
 function pre_uninstall {
