@@ -32,15 +32,8 @@ function pre_uninstall {
 }
 
 function uninstall {
-
-    $exe = get-childitem $dir -filter "syncthing.exe"
-    if (get-process -name $exe.basename -ea 0) {
-        stop-process -name $exe.basename -ea 0
-        wait-process -name $exe.basename -ea 0
-        start-sleep 0.5
-    }
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    rp $key $exe.basename
+    rp $key syncthing
 }
 
 function main {
