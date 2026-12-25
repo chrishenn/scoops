@@ -1,10 +1,10 @@
 {
-    "version": "0.102.3290",
+    "version": "0.103.3551",
     "description": "Powertoys with my custom settings added",
     "homepage": "https://github.com/microsoft/PowerToys",
     "license": "MIT",
-    "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe",
-    "hash": "5b65a6711d21b3ad6b44d84fe7944e1b9cd605d95f4c1533049465d31431884f",
+    "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-x64.exe",
+    "hash": "fa51b2c2760458a2d699c0d80dd3d5024368986c26cdcb00981717f14ded8c60",
     "installer": {
         "script": [
             "Expand-DarkArchive \"$dir\\$fname\" \"$dir\\.tmp\"",

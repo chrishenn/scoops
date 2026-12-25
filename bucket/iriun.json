@@ -1,10 +1,10 @@
 {
-    "version": "2.9.10",
+    "version": "2.9.11",
     "description": "Use your phone as a webcam",
     "homepage": "https://iriun.com/",
     "license": "https://github.com/notPlancha/bucket/blob/master/bucket/Iriun-Webcam.licence.txt",
-    "url": "https://iriun.com/IriunWebcam-2.9.10.exe#/setup.exe",
-    "hash": "e0a64cb54d51897d399bc45e565999c5b998c07db6e3a0a8775d9b46944956bd",
+    "url": "https://iriun.com/IriunWebcam-2.9.11.exe#/setup.exe",
+    "hash": "dd08d23118650acf94782a7718b15315faa832ace38c76967ccf111930abbc46",
     "bin": "IriunWebcam.exe",
     "installer": {
         "script": "& \"$bucketsdir\\chris\\scripts\\$app\\$app.ps1\" -install"
