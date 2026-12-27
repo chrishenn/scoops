@@ -16,10 +16,12 @@ function install {
         break
     }
 
-    [void](mkdir -ea 0 "$env:programfiles\Open-Shell\Skins")
-    cp -force "$bucketsdir\$bucket\scripts\$app\ame.skin7" "$env:programfiles\Open-Shell\Skins"
+    # broken atm
+    # [void](mkdir -ea 0 "$env:programfiles\Open-Shell\Skins")
+    # cp -force "$bucketsdir\$bucket\scripts\$app\ame.skin7" "$env:programfiles\Open-Shell\Skins"
 
-    reg import "$bucketsdir\$bucket\scripts\$app\openshell.reg"
+    # use xml instead - less likely to break, probably
+    # reg import "$bucketsdir\$bucket\scripts\$app\openshell.reg"
 
     $proc = start-process 'msiexec' -NoNewWindow -passthru -a "/i $dir\setup.msi /qn ADDLOCAL=StartMenu"
     if (-not $proc.waitforexit(10000)) {
@@ -30,6 +32,7 @@ function install {
     if (get-process explorer -ea 0) {
         stop-process -name 'explorer' -force
     }
+    start-process "$env:programfiles\Open-Shell\StartMenu.exe" -NoNewWindow -a "-xml $bucketsdir\$bucket\scripts\$app\openshell.xml"
 }
 
 function pre_uninstall {
