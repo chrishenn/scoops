@@ -205,3 +205,9 @@ refs:
 
 My tweaks to the above scripts means that this manifest installs only the nvidia Display.Driver; no HDAudio, no
 FrameviewSDK, etc. If want or need driver components other than the Display.Driver, then this manifest won't work for you.
+
+---
+
+## todo
+
+- cmdpal: system toggle autostart -> true (add autostart toggling to chplib)
