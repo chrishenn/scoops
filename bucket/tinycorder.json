@@ -1,0 +1,19 @@
+{
+    "version": "1.4.0",
+    "description": "Tiny Screen Recorder",
+    "homepage": "https://github.com/25Dark25/Tinycorder",
+    "license": "MIT",
+    "url": "https://github.com/25Dark25/Tinycorder/releases/download/v1.4.0/tinycorder-1.4.0-portable-windows-x64.zip",
+    "hash": "4cf3467e1c3f16bcae851142b659a1269cf2b96bf0886080b499aca72279d9a9",
+    "shortcuts": [
+        [
+            "tinycorder.exe",
+            "Tinycorder"
+        ]
+    ],
+    "pre_uninstall": "while (get-process -name tinycorder -ea 0) {stop-process -name tinycorder -force -ea 0; wait-process -name tinycorder -ea 0; start-sleep 0.5}",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/25Dark25/Tinycorder/releases/download/v$version/tinycorder-$version-portable-windows-x64.zip"
+    }
+}
