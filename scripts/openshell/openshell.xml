@@ -14,6 +14,8 @@
 	<MainMenuAnimate value="0"/>
 	<MainMenuAnimation value="None"/>
 	<SubMenuAnimation value="None"/>
+	<GlassOverride value="1"/>
+	<GlassColor value="2296338"/>
 	<SkinW7 value="Immersive"/>
 	<SkinVariationW7 value=""/>
 	<SkinOptionsW7>
@@ -25,7 +27,7 @@
 		<Line>CENTER_NAME=0</Line>
 		<Line>SMALL_ICONS=1</Line>
 		<Line>OPAQUE=0</Line>
-		<Line>DISABLE_MASK=1</Line>
+		<Line>DISABLE_MASK=0</Line>
 		<Line>BLACK_TEXT=0</Line>
 		<Line>BLACK_FRAMES=0</Line>
 		<Line>TRANSPARENT_LESS=0</Line>
