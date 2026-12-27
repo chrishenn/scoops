@@ -7,14 +7,20 @@ function install {
     if ($architecture -eq 'arm64') {
         mv "$dir\EverythingARM64.exe" 'Everything.exe'
     }
-    cp "$bucketsdir\$bucket\scripts\$app\Everything.ini" "$dir" -force
-    cp "$bucketsdir\$bucket\scripts\$app\Everything.db" "$dir" -force
-    cp "$bucketsdir\$bucket\scripts\$app\Everything.lng" "$dir" -force
 
-    if (get-service -name everything -ea 0) {
-        set-service -name everything -startuptype Automatic -ea 0
-        start-service -name everything -ea 0
+    # conflicts with everything.ini in the app folder
+    if (test -d $persist_dir) {
+        rm -r -force $persist_dir -ea 0 | out-null
     }
+
+    cp "$bucketsdir\$bucket\scripts\$app\Everything.ini" "$dir" -force
+    # cp "$bucketsdir\$bucket\scripts\$app\Everything.db" "$dir" -force
+    # cp "$bucketsdir\$bucket\scripts\$app\Everything.lng" "$dir" -force
+
+#    if (get-service -name everything -ea 0) {
+#        set-service -name everything -startuptype Automatic -ea 0
+#        start-service -name everything -ea 0
+#    }
 }
 
 function svc_rm ($name) {
