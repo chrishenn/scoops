@@ -4,7 +4,7 @@
     "homepage": "https://github.com/chrishenn/portable",
     "license": "MIT",
     "url": "https://github.com/chrishenn/portable/releases/download/v0.0.2/portable.zip",
-    "hash": "9ee676a01fda1248d68fef93aed014314c63a08c5e1ebd3179a6a0af6cbce410",
+    "hash": "CD44056A25B54BCEAA939B6B76A442476613CCFFF01ECAD917C0E7121ECC915E",
     "extract_dir": "src",
     "installer": {
         "script": "& \"$bucketsdir\\chris\\scripts\\$app\\$app.ps1\" -install"
