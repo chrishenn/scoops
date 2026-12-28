@@ -33,6 +33,7 @@ function post_install {
     write-host ''
     write-host ''
     write-host -f y 'to complete intelgfx install, you must reboot'
+    write-host ''
 }
 
 function pre_uninstall {
