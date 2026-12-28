@@ -1,10 +1,10 @@
 {
-    "version": "0.0.3",
+    "version": "0.0.4",
     "description": "My portable apps",
     "homepage": "https://github.com/chrishenn/portable",
     "license": "MIT",
-    "url": "https://github.com/chrishenn/portable/releases/download/v0.0.3/portable.zip",
-    "hash": "ccb776a8a49378ec0d6967abdde5424dc2d880cdaa903516db5f141a360bf62c",
+    "url": "https://github.com/chrishenn/portable/releases/download/v0.0.4/portable.zip",
+    "hash": "2f798a02b69a914912a7d91b3551caccc9e619ad03b4366d7a6887386dd35622",
     "extract_dir": "src",
     "installer": {
         "script": "& \"$bucketsdir\\chris\\scripts\\$app\\$app.ps1\" -install"
